@@ -1,54 +1,24 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-br">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="style.css">
-    <title>OS</title>
+    <link rel="stylesheet" href="/style.css">
+    <title>Sistema de Manutenção</title>
 </head>
 <body>
-
-   <header>
-        <h1>ManuService — Digitalização de OS</h1>
-    </header>
-
     <div class="container">
-        <!-- Formulário Limpo -->
-        <div class="form-card">
-            <h2>Nova Ordem de Serviço</h2>
-            <form id="osForm">
-                <div class="form-group">
-                    <label for="cliente">Nome do Cliente</label>
-                    <input type="text" id="cliente" placeholder="Ex: Indústria XYZ" required>
-                </div>
+        <header><h1>Registro de Ordens de Serviços</h1></header>
+        <section class="form-os">
+            <input type="text" id="cliente" placeholder="Nome do Cliente">
+            <input type="text" id="equipamento" placeholder="Equipamento">
+            <input type="number" id="valor" placeholder="Valor Bruto">
+            <button onclick="geradorOS()"> Abrir Ordem de Serviço</button>
+        </section>
+        <section id="painelOS" class="painelOS"></section>
 
-                <div class="form-group">
-                    <label for="equipamento">Equipamento</label>
-                    <input type="text" id="equipamento" placeholder="Ex: Torno CNC / Prensa" required>
-                </div>
-
-                <div class="form-group">
-                    <label for="valor">Valor Bruto (R$)</label>
-                    <input type="number" id="valor" step="0.01" min="0" placeholder="0.00" required>
-                </div>
-
-                <div class="checkbox-group">
-                    <input type="checkbox" id="aVista">
-                    <label for="aVista">Pagamento à Vista (10% desc.)</label>
-                </div>
-
-                <button type="submit">Cadastrar OS</button>
-            </form>
-        </div>
-
-        <!-- Área de Exibição (Cards) -->
-        <div class="cards-container" id="cardsContainer">
-            <!-- Os cards gerados via JS serão inseridos aqui -->
-        </div>
     </div>
-
-    <!-- Script separado -->
-    <script src="script.js"></script> 
-    
+    <script src="/script.js"></script>
+   
 </body>
 </html>
